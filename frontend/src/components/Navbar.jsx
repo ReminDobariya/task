@@ -7,26 +7,41 @@ export default function Navbar() {
 	const { user, logout } = useAuth();
 
 	return (
-		<nav className="header container" style={{ gap: 12, flexWrap:'wrap' }}>
-			<div className="hstack" style={{ gap: 10 }}>
-				<div className="btn" style={{ borderRadius: 10, padding: '8px 10px', background: 'linear-gradient(135deg,#a855f7,#ec4899)' }}>📘</div>
-				<Link to="/" style={{ fontWeight: 700 }}>BookVerse</Link>
-				<Link to="/" className="btn ghost">Discover</Link>
+		<nav className="header">
+			<div className="hstack" style={{ gap: '0.75rem', flexWrap: 'nowrap' }}>
+				<div className="logo-btn">📘</div>
+				<Link to="/" className="brand">BookVerse</Link>
 			</div>
+			
 			<div className="spacer" />
-			<div className="hstack" style={{ gap: 8, flexWrap:'wrap' }}>
-				<Link to="/books/new" className="btn" style={{ background: 'linear-gradient(135deg,#7c3aed,#ec4899)' }}>+ Add Book</Link>
-				<button className="btn ghost" onClick={toggle} title="Toggle theme">{mode === 'dark' ? '🌙' : '☀️'}</button>
+			
+			<div className="hstack" style={{ gap: '0.5rem' }}>
+				<Link to="/" className="btn ghost hide-mobile">Discover</Link>
+				<Link to="/books/new" className="btn btn-sm">
+					<span className="hide-mobile">+ Add Book</span>
+					<span className="hide-desktop">+</span>
+				</Link>
+				<button 
+					className="btn ghost btn-sm" 
+					onClick={toggle} 
+					title="Toggle theme"
+					style={{ padding: '0.5rem 0.75rem' }}
+				>
+					{mode === 'dark' ? '🌙' : '☀️'}
+				</button>
 				{user ? (
-					<div className="hstack" style={{ gap: 8 }}>
-						<Link to="/profile" className="btn ghost">{user.name}</Link>
-						<button className="btn ghost" onClick={logout}>Logout</button>
-					</div>
+					<>
+						<Link to="/profile" className="btn ghost btn-sm hide-mobile">{user.name}</Link>
+						<button className="btn ghost btn-sm" onClick={logout}>
+							<span className="hide-mobile">Logout</span>
+							<span className="hide-desktop">Exit</span>
+						</button>
+					</>
 				) : (
-					<div className="hstack" style={{ gap: 8 }}>
-						<Link to="/login" className="btn ghost">Login</Link>
-						<Link to="/signup" className="btn">Sign up</Link>
-					</div>
+					<>
+						<Link to="/login" className="btn ghost btn-sm">Login</Link>
+						<Link to="/signup" className="btn btn-sm hide-mobile">Sign up</Link>
+					</>
 				)}
 			</div>
 		</nav>
