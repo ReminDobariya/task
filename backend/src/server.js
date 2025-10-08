@@ -31,8 +31,8 @@ const corsOptions = {
 };
 
 app.use(cors(corsOptions));
-// Explicitly handle preflight
-app.options('*', cors(corsOptions));
+// Explicitly handle preflight for all routes (Express 5 compatible)
+app.options(/.*/, cors(corsOptions));
 app.use(express.json());
 app.use(cookieParser());
 if (process.env.NODE_ENV !== 'test') {
